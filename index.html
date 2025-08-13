@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IPNOTEC VIP Onboarding</title>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <title>IPNOTEC VIP // Forge Your Future</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <style>
     :root {
@@ -50,12 +50,37 @@
       font-family: var(--font-main);
       margin: 0;
       min-height: 100vh;
+      line-height: 1.6;
     }
 
     .container {
       max-width: 800px;
       margin: 0 auto;
       padding: 2rem;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .hero-section {
+        text-align: center;
+        padding: 4rem 1rem;
+        margin-bottom: 2rem;
+    }
+    
+    .hero-section h1 {
+        font-size: 3rem;
+        font-weight: 900;
+        margin-bottom: 1rem;
+        color: var(--white);
+        text-shadow: 0 0 10px var(--violet), 0 0 20px var(--blue);
+        letter-spacing: 3px;
+    }
+    
+    .hero-section p {
+        font-size: 1.2rem;
+        max-width: 600px;
+        margin: 0 auto;
+        color: #ccc;
     }
 
     .terminal-box {
@@ -71,7 +96,7 @@
     }
 
     .description {
-      color: var(--white);
+      color: #ccc;
       text-align: center;
       margin-bottom: 1.5rem;
       font-size: 1.1rem;
@@ -95,9 +120,7 @@
     h2 { font-size: 1.8rem; }
     h3 { font-size: 1.5rem; }
 
-    .input-group {
-      margin-bottom: 1.5rem;
-    }
+    .input-group { margin-bottom: 1.5rem; }
 
     label {
       color: var(--white);
@@ -172,6 +195,7 @@
       color: var(--white);
       display: none;
       box-shadow: inset 0 0 10px var(--current-color);
+      word-break: break-all;
     }
 
     .output.active {
@@ -218,9 +242,7 @@
       position: relative;
     }
 
-    .color-option:hover {
-      transform: scale(1.05);
-    }
+    .color-option:hover { transform: scale(1.05); }
 
     .color-option.selected {
       border: 2px solid var(--white);
@@ -251,9 +273,7 @@
       opacity: 1;
     }
 
-    .section-hidden {
-        display: none;
-    }
+    .section-hidden { display: none; }
 
     .section-active {
         display: block;
@@ -336,8 +356,8 @@
       width: 100%;
       height: 100%;
       background-image:  
-          linear-gradient(rgba(0, 150, 255, 0.07) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(0, 150, 255, 0.07) 1px, transparent 1px);
+          linear-gradient(rgba(143, 0, 240, 0.07) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 176, 240, 0.07) 1px, transparent 1px);
       background-size: 50px 50px;
       pointer-events: none;
       z-index: -1;
@@ -345,26 +365,23 @@
     
     .glow-line {
       position: fixed;
-      height: 1px;
+      height: 2px;
       width: 100%;
-      background: linear-gradient(90deg,  
-          transparent,  
-          #00f3ff,  
-          transparent);
-      filter: drop-shadow(0 0 10px #00f3ff);
-      animation: scan 8s infinite linear alternate;
+      background: var(--current-color);
+      filter: blur(20px);
+      animation: scan 10s infinite linear alternate;
       z-index: -1;
+      opacity: 0.5;
     }
     
     @keyframes scan {
-      0% { top: 0%; opacity: 0; }
-      10% { opacity: 0.7; }
-      90% { opacity: 0.7; }
-      100% { top: 99%; opacity: 0; }
+      0% { top: 0%; }
+      100% { top: 99%; }
     }
     
     @media (max-width: 768px) {
       .container { padding: 1rem; }
+      .hero-section h1 { font-size: 2rem; }
       .terminal-box { padding: 1.5rem; }
       h1 { font-size: 1.5rem; }
       h2 { font-size: 1.3rem; }
@@ -373,14 +390,18 @@
 </head>
 <body>
   <div class="cyber-grid"></div>
-  <div class="glow-line" style="animation-duration: 10s;"></div>
-  <div class="glow-line" style="animation-delay: -4s; animation-direction: alternate-reverse;"></div>
+  <div class="glow-line" style="animation-duration: 12s;"></div>
+  <div class="glow-line" style="animation-delay: -5s; animation-direction: alternate-reverse;"></div>
   
   <div class="container">
+    <header class="hero-section">
+        <h1>STEP INTO THE FUTURE</h1>
+        <p>The future isn't something you wait for; it's something you build. Forge your digital soul, connect with your future tribe, and claim your place in the new reality. Your identity is evolving. It's time to take control.</p>
+    </header>
     
     <div id="vipCreationBox" class="terminal-box">
-      <h1>Step 1: Create Your Virtual IP</h1>
-      <div class="description">[Your Virtual IP (I-ID) securely links your phone number to your identity]</div>
+      <h1>Step 1: Authenticate Your Core Identity</h1>
+      <div class="description">[Your Virtual IP (I-ID) is your unique, unforgeable key to the IPNOTEC ecosystem. It anchors your digital self to your real-world identity.]</div>
 
       <div class="input-group">
         <label for="countryCode">Country Code:</label>
@@ -393,11 +414,6 @@
           <option value="65">Singapore (+65)</option>
           <option value="61">Australia (+61)</option>
           <option value="1">Canada (+1)</option>
-          <option value="86">China (+86)</option>
-          <option value="33">France (+33)</option>
-          <option value="49">Germany (+49)</option>
-          <option value="81">Japan (+81)</option>
-          <option value="7">Russia (+7)</option>
         </select>
       </div>
 
@@ -414,19 +430,19 @@
       <button onclick="generateIID()">Generate Virtual IP</button>
 
       <div class="output" id="iidOutput">
-        <div>> Analyzing Biometrics... DONE</div>
+        <div>> Analyzing Biometric Vectors... DONE</div>
         <div>> Calculating Phone Sum: <span id="phoneSum" class="number"></span></div>
         <div>> Calculating DOB Sum: <span id="dobSum" class="number"></span></div>
         <div>> Generating IPNOTEC CODE [IP-C]: <span id="ipcCode" class="number"></span></div>
         <br>
         <div>> Your Virtual IP (I-ID) is: <span id="finalIID" class="number"></span></div>
-        <div class="highlight">> This I-ID will be your secure login key to the IPNOTEC ecosystem.</div>
+        <div class="highlight">> Authentication Complete. This I-ID is now permanently bonded to you.</div>
       </div>
     </div>
 
     <div id="avatarCreationBox" class="terminal-box section-hidden">
       <h2>Step 2: Forge Your Future Avatars</h2>
-      <div class="description">[Create any number of avatars to represent your aspirations. Each avatar connects you to a unique Future Tribe.]</div>
+      <div class="description">[Your I-ID is singular. Your potential is not. Create any number of avatars to explore every facet of your ambition. Each avatar connects you to a unique Future Tribe.]</div>
       
         <div class="input-group">
           <label for="avatarPurpose">Purpose of this Avatar?</label>
@@ -434,7 +450,7 @@
         </div>
         
         <div class="input-group">
-            <label for="avatarLookingFor">What are you looking for?</label>
+            <label for="avatarLookingFor">What does this Avatar seek?</label>
             <div style="display: flex; gap: 1rem;">
                 <textarea id="avatarLookingFor" placeholder="e.g., Seed funding and mentorship, collaborators for a film project, a community focused on mindfulness..." style="flex: 1;"></textarea>
                 <button onclick="generateRandomAspiration()" class="random-btn">RANDOM</button>
@@ -442,7 +458,7 @@
         </div>
         
         <div class="input-group">
-            <label for="avatarReason">Is this for a Personal, Professional, or Spiritual reason?</label>
+            <label for="avatarReason">Is this Avatar's purpose Personal, Professional, or Spiritual?</label>
             <select id="avatarReason">
                 <option value="PROFESSIONAL">Professional</option>
                 <option value="PERSONAL">Personal</option>
@@ -451,7 +467,7 @@
         </div>
 
       <div class="input-group">
-        <label for="futureName">Your Avatar's Name:</label>
+        <label for="futureName">This Avatar's Callsign:</label>
         <div style="display: flex; gap: 1rem;">
           <input type="text" id="futureName" placeholder="Enter a name for this avatar" style="flex: 1;" />
           <button onclick="generateRandomName()" class="random-btn">RANDOM</button>
@@ -459,7 +475,7 @@
       </div>
 
       <div class="input-group">
-        <label>Choose Your Avatar's Future Tribe:</label>
+        <label>Choose Avatar's Future Tribe:</label>
         <div class="color-options" id="tribeOptions">
           <div class="color-option selected" style="background-color: #8F00F0;" data-color-hex="#8F00F0" data-code="VIP"><span class="color-tooltip">Venture & Wealth</span></div>
           <div class="color-option" style="background-color: #4B0082;" data-color-hex="#4B0082" data-code="IPI"><span class="color-tooltip">IT & Industrialists</span></div>
@@ -473,50 +489,52 @@
       </div>
 
       <div class="input-group">
-        <label for="futureCity">Avatar's Future City:</label>
+        <label for="futureCity">Avatar's Base of Operations:</label>
         <select id="futureCity">
           <option value="">Select Future City</option>
           <optgroup label="Indian Cities">
-            <option value="BLR">Bangalore (BLR)</option>
-            <option value="BOM">Mumbai (BOM)</option>
-            <option value="DEL">Delhi (DEL)</option>
-            <option value="HYD">Hyderabad (HYD)</option>
-            <option value="MAA">Chennai (MAA)</option>
-            <option value="PNQ">Pune (PNQ)</option>
-            <option value="CCU">Kolkata (CCU)</option>
-            <option value="GOI">Goa (GOI)</option>
+            <option value="BLR">Bangalore (BLR)</option> <option value="BOM">Mumbai (BOM)</option> <option value="DEL">Delhi (DEL)</option> <option value="HYD">Hyderabad (HYD)</option> <option value="MAA">Chennai (MAA)</option> <option value="PNQ">Pune (PNQ)</option> <option value="CCU">Kolkata (CCU)</option> <option value="GOI">Goa (GOI)</option>
           </optgroup>
           <optgroup label="Global Cities">
-            <option value="DXB">Dubai (DXB)</option>
-            <option value="SFO">San Francisco (SFO)</option>
-            <option value="NYC">New York (NYC)</option>
-            <option value="LON">London (LHR)</option>
-            <option value="SIN">Singapore (SIN)</option>
-            <option value="TOK">Tokyo (TOK)</option>
-            <option value="SYD">Sydney (SYD)</option>
-            <option value="BER">Berlin (BER)</option>
+            <option value="DXB">Dubai (DXB)</option> <option value="SFO">San Francisco (SFO)</option> <option value="NYC">New York (NYC)</option> <option value="LON">London (LHR)</option> <option value="SIN">Singapore (SIN)</option> <option value="TOK">Tokyo (TOK)</option> <option value="SYD">Sydney (SYD)</option> <option value="BER">Berlin (BER)</option>
           </optgroup>
         </select>
       </div>
 
       <button onclick="generateAvatar()">Forge This Avatar</button>
-
       <div id="avatarList" class="avatar-list"></div>
-
     </div>
     
     <div id="waitlistBox" class="terminal-box section-hidden">
         <div class="final-cta-box" id="paymentSection">
-            <h2>Step 3: Join the VIP Waitlist</h2>
-            <p>You are ready to step into the future. Secure your place in the IPNOTEC ecosystem. The app installation link will be sent to your registered phone number via SMS upon launch.</p>
+            <h2>Step 3: Access the IPNOTEC Realm</h2>
+            <p>You are ready. Secure your place in the IPNOTEC ecosystem. The application deployment is imminent. An SMS with your access credentials will be sent to your registered number upon launch.</p>
             <div class="price">₹1001</div>
             <button onclick="joinWaitlist()">Pay & Join Waitlist</button>
         </div>
         <div id="confirmationSection" class="section-hidden">
              <h2 class="confirmation-message">Welcome to the Future!</h2>
-             <p style="text-align: center; font-size: 1.2rem; color: #ccc;">Your VIP ticket is confirmed. You are on the waitlist. Watch for an SMS from IPNOTEC to begin your journey.</p>
+             <p style="text-align: center; font-size: 1.2rem; color: #ccc;">Your VIP ticket is confirmed and your place is secured. Stand by for your access transmission.</p>
         </div>
     </div>
+    
+    <div id="usernameCreationBox" class="terminal-box section-hidden">
+        <h2>Final Step: Claim Your Callsign</h2>
+        <div class="description">While the IPNOTEC realm prepares for your arrival, secure your unique username. This will be your primary identifier across the ecosystem.</div>
+        <div class="input-group" id="usernameInputGroup">
+            <label for="futuristicUsername">Your Futuristic Username:</label>
+            <div style="display: flex; gap: 1rem;">
+              <input type="text" id="futuristicUsername" placeholder="e.g., ZeroCool, NovaPrime, EchoShift" style="flex: 1;" />
+              <button onclick="generateRandomName(true)" class="random-btn">RANDOM</button>
+            </div>
+        </div>
+        <button id="claimUsernameBtn" onclick="claimUsername()">Claim Username</button>
+        <div id="usernameConfirmation" class="section-hidden" style="text-align:center; margin-top: 1rem;">
+            <h3 class="confirmation-message">Username Secured.</h3>
+            <p>See you in the future, <span id="claimedUsername" class="number"></span>.</p>
+        </div>
+    </div>
+
 
   </div>
 
@@ -528,7 +546,6 @@
         document.documentElement.style.setProperty('--current-color', color);
     }
 
-    // --- Digit Sum Helper ---
     function sumDigits(str) {
       return str.toString().split('').reduce((sum, digit) => {
         const num = parseInt(digit, 10);
@@ -536,26 +553,19 @@
       }, 0);
     }
 
-    // --- Step 1: I-ID Generation ---
     function generateIID() {
       const countryCode = document.getElementById('countryCode').value;
       const phone = document.getElementById('phone').value;
       const dob = document.getElementById('dob').value;
 
-      if (!countryCode || !phone || !dob) {
-        alert("Please fill in all fields: Country Code, Phone Number, and Date of Birth.");
-        return;
-      }
-      
-      if (!/^\d{10}$/.test(phone)) {
-        alert("Please enter a valid 10-digit phone number.");
-        return;
-      }
+      if (!countryCode || !phone || !dob) { alert("Please fill in all fields: Country Code, Phone Number, and Date of Birth."); return; }
+      if (!/^\d{10}$/.test(phone)) { alert("Please enter a valid 10-digit phone number."); return; }
 
       const phoneSum = sumDigits(phone);
       const dobSum = sumDigits(dob.replace(/-/g, ''));
       const ipcCode = phoneSum + dobSum;
-      const finalIID = `${ipcCode}-${phoneSum}-${dobSum}`;
+      const iid_part = `${ipcCode}-${phoneSum}-${dobSum}`;
+      const finalIID = `${countryCode}${phone}-${iid_part}`;
 
       document.getElementById('phoneSum').textContent = phoneSum;
       document.getElementById('dobSum').textContent = dobSum;
@@ -564,47 +574,34 @@
 
       document.getElementById('iidOutput').classList.add('active');
       
-      // Reveal the next step
       const avatarBox = document.getElementById('avatarCreationBox');
       avatarBox.classList.remove('section-hidden');
       avatarBox.classList.add('section-active');
       avatarBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    // --- Step 2: Avatar Creation ---
     const tribeOptions = document.getElementById('tribeOptions');
     tribeOptions.addEventListener('click', (e) => {
         const target = e.target.closest('.color-option');
         if (!target) return;
-
         tribeOptions.querySelectorAll('.color-option').forEach(opt => opt.classList.remove('selected'));
         target.classList.add('selected');
-        
         selectedTribeCode = target.dataset.code;
         selectedTribeColor = target.dataset.colorHex;
         setGlobalColor(selectedTribeColor);
     });
     
-    function generateRandomName() {
-        const prefixes = ["Cyber", "Neuro", "Quantum", "Astro", "Bio", "Zero", "Echo", "Zen", "Orion", "Nova"];
-        const middles = ["Core", "Link", "Sync", "Byte", "Flux", "Mind", "Grid", "Pulse", "Shift", "Gen"];
-        const suffixes = ["X", "7", "Prime", "One", "AI", "OS", "VI", "IO", "MKII", "Max"];
-        const randomName = prefixes[Math.floor(Math.random() * prefixes.length)] + 
-                           middles[Math.floor(Math.random() * middles.length)] + 
-                           suffixes[Math.floor(Math.random() * suffixes.length)];
-        document.getElementById('futureName').value = randomName;
+    function generateRandomName(forUsername = false) {
+        const prefixes = ["Cyber", "Neuro", "Quantum", "Astro", "Bio", "Zero", "Echo", "Zen", "Orion", "Nova", "Apex", "Rogue"];
+        const middles = ["Core", "Link", "Sync", "Byte", "Flux", "Mind", "Grid", "Pulse", "Shift", "Gen", "Wave", "Blade"];
+        const suffixes = ["X", "7", "Prime", "One", "AI", "OS", "VI", "IO", "MKII", "Max", "9000", "Zero"];
+        const randomName = prefixes[Math.floor(Math.random() * prefixes.length)] + middles[Math.floor(Math.random() * middles.length)] + suffixes[Math.floor(Math.random() * suffixes.length)];
+        const targetInput = forUsername ? 'futuristicUsername' : 'futureName';
+        document.getElementById(targetInput).value = randomName;
     }
     
     function generateRandomAspiration() {
-        const aspirations = [
-            "to build a decentralized network for creative collaboration.",
-            "funding for a breakthrough in renewable energy storage.",
-            "a team of bio-engineers to create sustainable materials.",
-            "a platform that connects global artisans with a modern market.",
-            "to pioneer new forms of immersive digital art and experiences.",
-            "a community dedicated to urban farming and food security.",
-            "mentorship from leaders in the AI and machine learning space."
-        ];
+        const aspirations = ["to build a decentralized network for creative collaboration.", "funding for a breakthrough in renewable energy storage.", "a team of bio-engineers to create sustainable materials.", "a platform that connects global artisans with a modern market.", "to pioneer new forms of immersive digital art and experiences.", "a community dedicated to urban farming and food security.", "mentorship from leaders in the AI and machine learning space."];
         document.getElementById('avatarLookingFor').value = aspirations[Math.floor(Math.random() * aspirations.length)];
     }
 
@@ -615,35 +612,19 @@
         const futureName = document.getElementById('futureName').value.trim();
         const futureCity = document.getElementById('futureCity').value;
 
-        if (!purpose || !lookingFor || !futureName || !futureCity) {
-            alert("Please complete all fields for your avatar.");
-            return;
-        }
+        if (!purpose || !lookingFor || !futureName || !futureCity) { alert("Please complete all fields for your avatar."); return; }
 
         const avatarIdString = `${selectedTribeCode}.${futureCity}.${futureName}`;
-        
         const avatarCard = document.createElement('div');
         avatarCard.className = 'avatar-card';
         avatarCard.style.borderColor = selectedTribeColor;
-
-        avatarCard.innerHTML = `
-            <div class="avatar-summary">
-                For <span class="highlight">${reason}</span> purposes, this Avatar seeks <span class="highlight">${lookingFor}</span> with the goal to <span class="highlight">${purpose}</span>.
-            </div>
-            <div class="avatar-id" style="color: ${selectedTribeColor}; text-shadow: 0 0 10px ${selectedTribeColor};">
-                ${avatarIdString}
-            </div>
-        `;
-
+        avatarCard.innerHTML = `<div class="avatar-summary"> For <span class="highlight">${reason}</span> purposes, this Avatar seeks <span class="highlight">${lookingFor}</span> with the goal to <span class="highlight">${purpose}</span>. </div> <div class="avatar-id" style="color: ${selectedTribeColor}; text-shadow: 0 0 10px ${selectedTribeColor};"> ${avatarIdString} </div>`;
         document.getElementById('avatarList').appendChild(avatarCard);
         
-        // Clear inputs for next avatar
         document.getElementById('avatarPurpose').value = '';
         document.getElementById('avatarLookingFor').value = '';
         document.getElementById('futureName').value = '';
-        document.getElementById('futureCity').value = '';
-
-        // Show final step
+        
         const waitlistBox = document.getElementById('waitlistBox');
         if (waitlistBox.classList.contains('section-hidden')) {
             waitlistBox.classList.remove('section-hidden');
@@ -652,16 +633,33 @@
         }
     }
     
-    // --- Step 3: Final CTA ---
     function joinWaitlist() {
         document.getElementById('paymentSection').classList.add('section-hidden');
         const confirmation = document.getElementById('confirmationSection');
         confirmation.classList.remove('section-hidden');
         confirmation.classList.add('section-active');
         setGlobalColor('#00FF00'); // Change theme to success green
+
+        const usernameBox = document.getElementById('usernameCreationBox');
+        usernameBox.classList.remove('section-hidden');
+        usernameBox.classList.add('section-active');
+        usernameBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    // --- Initial Setup ---
+    function claimUsername() {
+        const usernameInput = document.getElementById('futuristicUsername');
+        const username = usernameInput.value.trim();
+        if (!username) { alert("Please enter or generate a username."); return; }
+
+        document.getElementById('claimedUsername').textContent = username;
+        document.getElementById('usernameInputGroup').classList.add('section-hidden');
+        document.getElementById('claimUsernameBtn').classList.add('section-hidden');
+
+        const confirmation = document.getElementById('usernameConfirmation');
+        confirmation.classList.remove('section-hidden');
+        confirmation.classList.add('section-active');
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
         setGlobalColor('#00B0F0'); // Set initial theme color
     });
